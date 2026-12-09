@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rodenstock",
+    "nombre": "Rodenstock",
+    "detalle": "Cristales alemanes",
+    "src": "/img/labs/rodenstock.webp",
+    "ancho": 116,
+    "alto": 72
+  },
+  {
+    "id": "zeiss",
+    "nombre": "Zeiss",
+    "detalle": "Óptica alemana",
+    "src": "/img/labs/zeiss.webp",
+    "ancho": 73,
+    "alto": 73
+  },
+  {
+    "id": "essilor",
+    "nombre": "Essilor",
+    "detalle": "Cristales franceses",
+    "src": "/img/labs/essilor.webp",
+    "ancho": 100,
+    "alto": 69
+  },
+  {
+    "id": "hoya",
+    "nombre": "Hoya",
+    "detalle": "Cristales japoneses",
+    "src": "/img/labs/hoya.webp",
+    "ancho": 158,
+    "alto": 53
+  },
+  {
+    "id": "varilux",
+    "nombre": "Varilux",
+    "detalle": "Multifocales de Essilor",
+    "src": "/img/labs/varilux.webp",
+    "ancho": 239,
+    "alto": 36
+  },
+  {
+    "id": "transitions",
+    "nombre": "Transitions",
+    "detalle": "Cristales fotocromáticos",
+    "src": "/img/labs/transitions.webp",
+    "ancho": 173,
+    "alto": 48
+  }
+]

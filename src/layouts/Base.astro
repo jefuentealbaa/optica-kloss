@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import { sucursales, instagram, preguntas, horarioSchema } from '../data/sitio';
+import heroImagen from '../data/hero-imagen.json';
+const heroFoto = heroImagen.modelos[0];
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/img/og-kloss.jpg', Astro.site);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${Astro.site}#organizacion`,
+      name: 'Óptica Kloss',
+      url: Astro.site?.toString(),
+      logo: new URL('/favicon.svg', Astro.site).toString(),
+      sameAs: [instagram],
+    },
+    ...sucursales.map((s) => ({
+      '@type': 'Optician',
+      '@id': `${Astro.site}#${s.id}`,
+      name: s.nombre,
+      parentOrganization: { '@id': `${Astro.site}#organizacion` },
+      image: new URL(s.foto, Astro.site).toString(),
+      telephone: s.telefono,
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: s.calle,
+        addressLocality: s.comuna,
+        addressRegion: s.region,
+        postalCode: s.cp,
+        addressCountry: 'CL',
+      },
+      hasMap: s.mapa,
+      openingHoursSpecification: horarioSchema(s.horario),
+      areaServed: 'Concepción',
+    })),
+    {
+      '@type': 'FAQPage',
+      mainEntity: preguntas.map((p) => ({
+        '@type': 'Question',
+        name: p.q,
+        acceptedAnswer: { '@type': 'Answer', text: p.a },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#121110" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anteojos ópticos y logo de Óptica Kloss" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" as="image" href={heroFoto.src} imagesrcset={heroFoto.srcset} imagesizes="(max-width: 720px) 96vw, min(86vw, 1060px)" fetchpriority="high" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/revelar';
+    </script>
+  </body>
+</html>

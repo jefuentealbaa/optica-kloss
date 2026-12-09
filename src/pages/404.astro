@@ -1,0 +1,115 @@
+---
+// Página para enlaces rotos: misma marca, salida clara al inicio o a WhatsApp.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { principal, whatsapp } from '../data/sitio';
+---
+
+<Base title="Página no encontrada | Óptica Kloss" description="Esta página no existe. Vuelve al inicio de Óptica Kloss, óptica en el centro de Concepción.">
+  <main class="error zona-naranja">
+    <a class="error__logo" href="/" aria-label="Óptica Kloss, ir al inicio">
+      <Logo alto="2.6rem" />
+    </a>
+    <div class="error__centro">
+      <p class="error__codigo" aria-hidden="true">404</p>
+      <h1>Esta página se nos <em class="acento">desenfocó.</em></h1>
+      <p class="error__texto">El enlace no existe o cambió de lugar. Vuelve al inicio o escríbenos y te ayudamos.</p>
+      <div class="error__acciones">
+        <a class="boton" href="/">Volver al inicio</a>
+        <a
+          class="error__enlace"
+          href={whatsapp(principal.wa, 'Hola Óptica Kloss, tengo una consulta.')}
+          target="_blank"
+          rel="noopener">Escríbenos por WhatsApp</a
+        >
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .error {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100svh;
+    padding: 1.5rem var(--gutter) 3rem;
+  }
+
+  .error__logo {
+    justify-self: start;
+  }
+
+  .error__centro {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* El número se ve borroso, como sin anteojos */
+  .error__codigo {
+    font-size: clamp(7rem, 22vw, 15rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: rgba(255, 255, 255, 0.85);
+    filter: blur(6px);
+    animation: enfoca 2.4s 0.3s var(--suave) forwards;
+  }
+
+  @keyframes enfoca {
+    60% {
+      filter: blur(0);
+    }
+    to {
+      filter: blur(2.5px);
+    }
+  }
+
+  h1 {
+    margin-top: 1.5rem;
+    max-width: 16ch;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .error__texto {
+    max-width: 30rem;
+    margin-top: 1rem;
+    font-size: 1.05rem;
+  }
+
+  .error__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .error .boton {
+    --bg: var(--tinta);
+    --fg: var(--blanco);
+  }
+
+  .error .boton:hover {
+    --bg: var(--blanco);
+    --fg: var(--tinta);
+  }
+
+  .error__enlace {
+    padding-block: 0.6rem;
+    color: var(--blanco);
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .error__codigo {
+      animation: none;
+      filter: blur(2.5px);
+    }
+  }
+</style>

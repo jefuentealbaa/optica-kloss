@@ -1,0 +1,222 @@
+---
+const pasos = [
+  { n: '01', t: 'Receta', d: 'Traes tu receta o te medimos la vista en la óptica.' },
+  { n: '02', t: 'Marco', d: 'Eliges entre cientos de marcos en exhibición y te ayudamos con la medida.' },
+  { n: '03', t: 'Corte', d: 'Cortamos el cristal a la forma exacta de tu marco en nuestro taller.' },
+  { n: '04', t: 'Montaje', d: 'Lo montamos y revisamos el centrado frente a tus ojos.' },
+  { n: '05', t: 'Entrega', d: 'Ajustamos el calce a tu rostro y te los llevas.' },
+];
+---
+
+<section class="taller seccion zona-naranja" id="taller">
+  <div class="contenedor">
+    <div class="taller__cabeza">
+      <h2>Del taller a tus manos <em class="acento">en un día.</em></h2>
+      <p class="lead">
+        Tenemos taller y sala de montaje propios. Si el cristal está en stock, tus lentes quedan listos al día siguiente,
+        sin esperar a un laboratorio externo.
+      </p>
+    </div>
+
+    <ol class="taller__linea revela" data-linea>
+      {
+        pasos.map((p) => (
+          <li class="paso">
+            <span class="paso__punto" aria-hidden="true" />
+            <span class="paso__n">{p.n}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))
+      }
+      <span class="taller__lente" aria-hidden="true"></span>
+    </ol>
+
+    <div class="taller__fotos">
+      <figure class="revela">
+        <img src="/img/esquina.webp" alt="Muros de Óptica Kloss con cientos de marcos en exhibición" width="1600" height="1200" loading="lazy" />
+      </figure>
+      <figure class="revela">
+        <img src="/img/carta.webp" alt="Carta de agudeza visual en la sala de Óptica Kloss" width="750" height="1000" loading="lazy" />
+      </figure>
+      <p class="taller__nota revela">
+        También hacemos <strong>reparaciones y ajustes</strong> de lentes, aunque no los hayas comprado aquí. Tráelos y
+        te decimos qué se puede hacer.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .taller .lead {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .taller__cabeza {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem 4rem;
+    align-items: end;
+  }
+
+  .taller__cabeza h2 {
+    max-width: 11ch;
+  }
+
+  .taller__linea {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+    margin: clamp(3.5rem, 7vw, 6rem) 0 0;
+    padding: 2.6rem 0 0;
+    list-style: none;
+  }
+
+  .taller__linea::before {
+    content: '';
+    position: absolute;
+    top: 0.55rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--linea-clara);
+  }
+
+  .taller__lente {
+    position: absolute;
+    top: -0.35rem;
+    left: 0;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 2px solid var(--blanco);
+    background: rgba(255, 255, 255, 0.16);
+    transition: left 2.6s var(--ease);
+  }
+
+  .taller__linea.visible .taller__lente {
+    left: calc(100% - 1.8rem);
+  }
+
+  .paso {
+    position: relative;
+  }
+
+  .paso__punto {
+    position: absolute;
+    top: -2.3rem;
+    left: 0.6rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blanco);
+  }
+
+  .paso__n {
+    font-size: 0.85rem;
+    color: var(--tinta);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .paso h3 {
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  .paso p {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .taller__fotos {
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr 0.9fr;
+    gap: 1.25rem;
+    align-items: end;
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .taller__fotos figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radio-sm);
+  }
+
+  .taller__fotos img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .taller__fotos figure:first-child {
+    aspect-ratio: 4 / 3;
+  }
+
+  .taller__fotos figure:nth-child(2) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .taller__nota {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--linea-clara);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .taller__nota strong {
+    color: var(--blanco);
+  }
+
+  @media (max-width: 900px) {
+    .taller__cabeza {
+      grid-template-columns: 1fr;
+    }
+    .taller__linea {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 0 0 0 2.6rem;
+    }
+    .taller__linea::before {
+      top: 0;
+      bottom: 0;
+      left: 0.55rem;
+      right: auto;
+      width: 1px;
+      height: auto;
+    }
+    .taller__lente {
+      left: -0.35rem;
+      top: 0;
+      transition: top 2.6s var(--ease);
+    }
+    .taller__linea.visible .taller__lente {
+      left: -0.35rem;
+      top: calc(100% - 1.8rem);
+    }
+    .paso__punto {
+      top: 0.45rem;
+      left: -2.25rem;
+    }
+    .taller__fotos {
+      gap: 1rem;
+    }
+    .taller__nota {
+      align-self: center;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* En teléfono todo en una columna: al lado de la foto la nota quedaba demasiado angosta */
+  @media (max-width: 560px) {
+    .taller__fotos {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .taller__fotos figure:nth-child(2) {
+      aspect-ratio: 16 / 10;
+    }
+    .taller__nota {
+      padding-bottom: 0;
+    }
+  }
+</style>

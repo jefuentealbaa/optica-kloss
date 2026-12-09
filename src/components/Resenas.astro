@@ -1,0 +1,201 @@
+---
+// Reseñas reales de Google. Sin nota promedio ni fechas: las fechas relativas ("hace 2 meses") quedan viejas.
+import { resenas, enlaceResenas } from '../data/sitio';
+---
+
+<section class="resenas seccion" id="resenas" aria-labelledby="resenas-titulo">
+  <div class="contenedor">
+    <div class="resenas__cabeza">
+      <h2 id="resenas-titulo">Lo que dicen <em class="acento">quienes ya vinieron.</em></h2>
+      <a class="resenas__enlace" href={enlaceResenas} target="_blank" rel="noopener">
+        Ver reseñas en Google <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <ul class="resenas__lista" role="list">
+      {
+        resenas.map((r) => (
+          <li class="resena revela">
+            <p class="resena__estrellas" aria-label="5 de 5 estrellas">
+              {Array.from({ length: 5 }, () => (
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" />
+                </svg>
+              ))}
+            </p>
+            <blockquote class="resena__texto">
+              <p>{r.texto}</p>
+            </blockquote>
+            <p class="resena__autor">
+              <span class="resena__inicial" aria-hidden="true">
+                {r.nombre.charAt(0)}
+              </span>
+              <span>
+                <strong>{r.nombre}</strong>
+                <span class="resena__fuente">Reseña en Google</span>
+              </span>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .resenas {
+    background: var(--blanco);
+    border-top: 1px solid var(--linea);
+  }
+
+  .resenas__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.25rem 2rem;
+  }
+
+  .resenas__cabeza h2 {
+    max-width: 14ch;
+  }
+
+  .resenas__enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--tinta);
+    border-radius: 999px;
+    color: var(--tinta);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background 0.3s var(--ease),
+      color 0.3s var(--ease);
+  }
+
+  .resenas__enlace:hover {
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .resenas__enlace span {
+    transition: transform 0.3s var(--ease);
+  }
+
+  .resenas__enlace:hover span {
+    transform: translate(2px, -2px);
+  }
+
+  .resenas__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linea);
+  }
+
+  .resena {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 2rem clamp(1.25rem, 2vw, 2rem) 0;
+  }
+
+  .resena + .resena {
+    border-left: 1px solid var(--linea);
+  }
+
+  .resena:first-child {
+    padding-left: 0;
+  }
+
+  .resena__estrellas {
+    display: flex;
+    gap: 0.15rem;
+  }
+
+  .resena__estrellas svg {
+    width: 1rem;
+    height: 1rem;
+    fill: var(--naranja);
+  }
+
+  .resena__texto {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .resena__texto p::before {
+    content: '“';
+  }
+
+  .resena__texto p::after {
+    content: '”';
+  }
+
+  .resena__autor {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .resena__inicial {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--papel);
+    color: var(--naranja-hondo);
+    font-weight: 600;
+  }
+
+  .resena__autor strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .resena__fuente {
+    color: var(--gris);
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 1000px) {
+    .resenas__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .resena:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .resena:nth-child(n + 3) {
+      margin-top: 2rem;
+      border-top: 1px solid var(--linea);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .resenas__lista {
+      grid-template-columns: 1fr;
+    }
+    .resena,
+    .resena + .resena {
+      padding-left: 0;
+      padding-right: 0;
+      border-left: 0;
+    }
+    .resena + .resena {
+      margin-top: 2rem;
+      border-top: 1px solid var(--linea);
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+// Logotipo oficial (blanco, fondo transparente): va sobre fondos naranjos u oscuros.
+// Origen: originales/logo-kloss.png
+interface Props {
+  alto?: string;
+}
+const { alto = '2rem' } = Astro.props;
+---
+
+<img
+  class="logo"
+  src="/img/logo-kloss.webp"
+  alt="Óptica Kloss"
+  width="360"
+  height="160"
+  style={`display:block;height:${alto};width:auto`}
+/>

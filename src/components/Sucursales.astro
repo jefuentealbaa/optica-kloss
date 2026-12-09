@@ -1,0 +1,191 @@
+---
+import { sucursales, whatsapp, horarioPorDias } from '../data/sitio';
+---
+
+<section class="suc seccion" id="sucursales" data-suc>
+  <div class="contenedor">
+    <div class="suc__cabeza">
+      <h2>Dos sucursales en el <em class="acento">centro de Concepción.</em></h2>
+      <p class="lead">
+        Las dos están a pocas cuadras, en pleno centro de Concepción. Ambas tienen el mismo servicio: examen visual, taller y entrega rápida.
+      </p>
+    </div>
+
+    <div class="suc__grilla">
+      <div class="suc__paneles">
+        {
+          sucursales.map((s) => (
+            <article class="panel" id={`panel-${s.id}`}>
+              <h3>{s.nombre}</h3>
+              <dl>
+                <div>
+                  <dt>Dirección</dt>
+                  <dd>
+                    {s.calle}, {s.comuna}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Teléfono</dt>
+                  <dd>
+                    <a href={`tel:${s.tel}`}>{s.telefono}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Horario</dt>
+                  <dd>
+                    <ul class="panel__horario" role="list">
+                      {horarioPorDias(s.horario).map((g) => (
+                        <li>
+                          <span>{g.dias}</span>
+                          <span>{g.horas}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <p class="panel__nota">{s.nota}</p>
+              <div class="panel__acciones">
+                <a class="boton" href={s.mapa} target="_blank" rel="noopener">
+                  Cómo llegar
+                </a>
+                <a
+                  class="boton boton--linea"
+                  href={whatsapp(s.wa, `Hola ${s.nombre}, tengo una consulta.`)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  WhatsApp
+                </a>
+                <a class="boton boton--linea" href={`tel:${s.tel}`}>
+                  Llamar
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .suc {
+    background: var(--papel);
+  }
+
+  .suc__cabeza {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem 4rem;
+    align-items: end;
+  }
+
+  .suc__cabeza h2 {
+    max-width: 16ch;
+  }
+
+  .suc__grilla {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .suc__paneles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  /* Columnas de igual alto: los botones quedan alineados abajo en ambas */
+  .panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel h3 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    letter-spacing: -0.035em;
+  }
+
+  .panel dl {
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .panel dl div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .panel dt {
+    color: var(--gris);
+    font-size: 0.92rem;
+  }
+
+  .panel dd {
+    margin: 0;
+  }
+
+  .panel dd a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+    text-decoration-color: var(--naranja);
+    text-underline-offset: 3px;
+  }
+
+  .panel__horario {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .panel__horario li {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, auto) 1fr;
+    gap: 0 1rem;
+  }
+
+  .panel__horario li span:first-child {
+    color: var(--tinta-2);
+  }
+
+  .panel__nota {
+    margin-top: 1.2rem;
+    color: var(--tinta-2);
+    font-size: 0.95rem;
+  }
+
+  .panel__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 1.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .suc__cabeza {
+      grid-template-columns: 1fr;
+    }
+    .panel dl div {
+      grid-template-columns: 5.5rem 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .suc__paneles {
+      grid-template-columns: 1fr;
+    }
+    .panel + .panel {
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--linea);
+    }
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+// Marquesina de marcas de cristales (logos).
+// Confirmadas (fichas del local y vitrina): Rodenstock, Essilor y su línea Varilux.
+// DEMO, por confirmar con el cliente antes de publicar: Zeiss, Hoya y Transitions.
+// Logos: originales/laboratorios/*.png → python scripts/preparar-logos.py → src/data/labs.json
+import labs from '../data/labs.json';
+
+// Cada tanda repite los logos 2 veces: así siempre es más ancha que la pantalla (incluso en monitores grandes)
+// y el bucle nunca deja un hueco al final.
+const tanda = [...labs, ...labs];
+---
+
+<section class="labs" aria-labelledby="labs-titulo">
+  <div class="contenedor labs__cabeza">
+    <h2 id="labs-titulo">Trabajamos con las marcas de cristales más reconocidas del mundo</h2>
+    <p>Tus cristales vienen de marcas con décadas de investigación óptica.</p>
+  </div>
+
+  <div class="labs__marquesina">
+    <div class="labs__pista">
+      {
+        [0, 1].map((copia) => (
+          <ul class="labs__grupo" role="list" aria-hidden={copia === 1 ? 'true' : undefined}>
+            {tanda.map((l, i) => (
+              <li class="lab">
+                <span class="lab__logo">
+                  <img
+                    src={l.src}
+                    alt={copia === 0 && i < labs.length ? l.nombre : ''}
+                    width={l.ancho}
+                    height={l.alto}
+                    style={`--h:${l.alto};--w:${l.ancho}`}
+                    decoding="async"
+                  />
+                </span>
+                <span class="lab__detalle">{l.detalle}</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .labs {
+    --escala: 1;
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    background: var(--blanco);
+    border-top: 1px solid var(--linea);
+    overflow: hidden;
+  }
+
+  .labs__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 2rem;
+  }
+
+  .labs__cabeza h2 {
+    max-width: 22ch;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.03em;
+  }
+
+  .labs__cabeza p {
+    max-width: 24rem;
+    color: var(--tinta-2);
+  }
+
+  .labs__marquesina {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-block: 1px solid var(--linea);
+    /* Bordes que se desvanecen */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .labs__pista {
+    display: flex;
+    width: max-content;
+    animation: desliza 84s linear infinite;
+  }
+
+  .labs__marquesina:hover .labs__pista {
+    animation-play-state: paused;
+  }
+
+  .labs__grupo {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lab {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem) clamp(2.25rem, 4.5vw, 4rem);
+    border-right: 1px solid var(--linea);
+  }
+
+  /* Caja de alto fijo: todos los logos quedan centrados sobre la misma línea */
+  .lab__logo {
+    display: flex;
+    align-items: center;
+    height: calc(80px * var(--escala));
+  }
+
+  .lab__logo img {
+    display: block;
+    /* Medidas fijas: el ancho no depende de que la imagen haya cargado */
+    width: calc(var(--w) * var(--escala) * 1px);
+    height: calc(var(--h) * var(--escala) * 1px);
+    transition:
+      filter 0.5s var(--ease),
+      opacity 0.5s var(--ease);
+  }
+
+  /* Con mouse: en gris parejo, y cada logo toma su color al pasar encima */
+  @media (hover: hover) {
+    .lab__logo img {
+      filter: grayscale(1);
+      opacity: 0.6;
+    }
+    .lab:hover .lab__logo img {
+      filter: none;
+      opacity: 1;
+    }
+  }
+
+  .lab__detalle {
+    font-size: 0.86rem;
+    color: var(--gris);
+    white-space: nowrap;
+  }
+
+  @keyframes desliza {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .labs {
+      --escala: 0.74;
+    }
+  }
+
+  /* Sin movimiento: una sola fila quieta que se puede desplazar */
+  @media (prefers-reduced-motion: reduce) {
+    .labs__marquesina {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .labs__pista {
+      animation: none;
+    }
+    .labs__grupo[aria-hidden='true'],
+    .labs__grupo .lab:nth-child(n + 7) {
+      display: none;
+    }
+  }
+</style>

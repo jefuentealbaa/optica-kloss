@@ -1,0 +1,31 @@
+{
+  "modelos": [
+    {
+      "id": "opticos",
+      "nombre": "Ópticos",
+      "alt": "Anteojos ópticos de acetato negro con cristales transparentes",
+      "src": "/img/hero/opticos-1632.webp",
+      "srcset": "/img/hero/opticos-800.webp 800w, /img/hero/opticos-1200.webp 1200w, /img/hero/opticos-1632.webp 1632w",
+      "ancho": 1632,
+      "alto": 646
+    },
+    {
+      "id": "sol",
+      "nombre": "De sol",
+      "alt": "Gafas de sol de acetato con cristales oscuros",
+      "src": "/img/hero/sol-1632.webp",
+      "srcset": "/img/hero/sol-800.webp 800w, /img/hero/sol-1200.webp 1200w, /img/hero/sol-1632.webp 1632w",
+      "ancho": 1638,
+      "alto": 641
+    },
+    {
+      "id": "infantiles",
+      "nombre": "Infantiles",
+      "alt": "Anteojos infantiles de colores con cristales transparentes",
+      "src": "/img/hero/infantiles-1627.webp",
+      "srcset": "/img/hero/infantiles-800.webp 800w, /img/hero/infantiles-1200.webp 1200w, /img/hero/infantiles-1627.webp 1627w",
+      "ancho": 1627,
+      "alto": 647
+    }
+  ]
+}

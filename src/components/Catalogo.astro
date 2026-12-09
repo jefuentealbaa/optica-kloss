@@ -1,0 +1,605 @@
+---
+import { cristales, armazones, principal } from '../data/sitio';
+---
+
+<section class="catalogo seccion" id="cristales" data-catalogo>
+  <div class="contenedor">
+    <h2 class="catalogo__titulo">Lentes para <em class="acento">cada momento</em> del día.</h2>
+
+    <div class="cristales">
+      <ul class="cristales__lista" role="list">
+        {
+          cristales.map((c, i) => (
+            <li>
+              <button
+                type="button"
+                class="cristal"
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                data-img={c.img}
+                data-nombre={c.nombre}
+              >
+                <span class="cristal__nombre">{c.nombre}</span>
+                <span class="cristal__texto">{c.texto}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="lupa" data-lupa style={`--img: url('${cristales[0].img}')`}>
+        <img src={cristales[0].img} alt={`Lentes ${cristales[0].nombre}`} width="900" height="461" loading="lazy" data-lupa-img />
+        <span class="lupa__lente" aria-hidden="true"></span>
+        <p class="lupa__ayuda">Pasa el cursor para ver el detalle</p>
+      </div>
+    </div>
+
+    <div class="armazones" id="armazones">
+      <div class="armazones__cabeza">
+        <h3>Marcos, gafas y accesorios</h3>
+        <p>Cristales de laboratorios <strong>Rodenstock</strong> y <strong>Essilor</strong>, montados en el marco que elijas.</p>
+      </div>
+      <ul class="armazones__grilla" role="list">
+        {
+          armazones.map((a) => (
+            <li class="armazon revela">
+              <button type="button" class="armazon__boton" data-ficha-id={a.id} aria-haspopup="dialog">
+                <img src={a.img} alt="" loading="lazy" width="900" height="460" />
+                <span class="armazon__nombre">{a.nombre}</span>
+                <span class="armazon__ver">Ver detalle</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Ficha de producto: vitrina con detalle, sin compra en línea -->
+  <dialog class="ficha" data-ficha data-wa={principal.wa} aria-labelledby="ficha-titulo">
+    <div class="ficha__caja">
+      <button type="button" class="ficha__cerrar" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"
+          ><path d="M6 6l12 12M18 6L6 18"></path></svg
+        >
+      </button>
+      <div class="ficha__foto">
+        <img data-f-img src={armazones[0].img} alt="" width="900" height="460" />
+      </div>
+      <div class="ficha__info">
+        <h3 id="ficha-titulo" data-f-nombre>{armazones[0].nombre}</h3>
+        <p class="ficha__resumen" data-f-resumen></p>
+        <p class="ficha__desc" data-f-desc></p>
+        <ul class="ficha__detalles" data-f-detalles role="list"></ul>
+        <p class="ficha__donde">Disponible para ver y probar en nuestras dos sucursales del centro de Concepción.</p>
+        <div class="ficha__acciones">
+          <a class="boton" data-f-wa href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a class="boton boton--linea" href="#sucursales" data-cerrar>Ver sucursales</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" data-fichas set:html={JSON.stringify(armazones)} />
+</section>
+
+<style>
+  .catalogo {
+    background: var(--blanco);
+    border-top: 1px solid var(--linea);
+  }
+
+  .catalogo__titulo {
+    max-width: 13ch;
+  }
+
+  .cristales {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .cristales__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--linea);
+  }
+
+  .cristal {
+    display: grid;
+    width: 100%;
+    gap: 0.35rem;
+    padding: 1.2rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--linea);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .cristal__nombre {
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--gris);
+    transition: color 0.3s var(--ease);
+  }
+
+  .cristal__texto {
+    display: grid;
+    grid-template-rows: 0fr;
+    max-width: 30rem;
+    font-size: 0.98rem;
+    color: var(--tinta-2);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s var(--ease);
+  }
+
+  .cristal:hover .cristal__nombre,
+  .cristal[aria-pressed='true'] .cristal__nombre {
+    color: var(--tinta);
+  }
+
+  .cristal[aria-pressed='true'] .cristal__nombre::after {
+    content: '';
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-left: 0.4em;
+    border-radius: 50%;
+    background: var(--naranja);
+    vertical-align: middle;
+  }
+
+  .cristal[aria-pressed='true'] .cristal__texto {
+    max-height: 6rem;
+  }
+
+  /* Lupa sobre el producto */
+  .lupa {
+    --x: 50%;
+    --y: 50%;
+    --z: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--papel);
+    overflow: hidden;
+    cursor: none;
+  }
+
+  .lupa img {
+    width: 82%;
+    height: auto;
+    mix-blend-mode: multiply;
+    transition: opacity 0.35s var(--ease);
+  }
+
+  .lupa__lente {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 38%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid var(--tinta);
+    background-color: var(--papel);
+    background-image: var(--img);
+    background-repeat: no-repeat;
+    background-size: var(--bs, 200%);
+    background-position: var(--bx, 50%) var(--by, 50%);
+    background-blend-mode: multiply;
+    box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.45);
+    transform: translate(-50%, -50%) scale(var(--z));
+    transition: transform 0.35s var(--ease);
+    pointer-events: none;
+  }
+
+  .lupa__ayuda {
+    position: absolute;
+    bottom: 12%;
+    font-size: 0.85rem;
+    color: var(--gris);
+    transition: opacity 0.3s;
+  }
+
+  .lupa.activa .lupa__ayuda {
+    opacity: 0;
+  }
+
+  /* Armazones */
+  .armazones {
+    margin-top: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  .armazones__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .armazones__cabeza h3 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    letter-spacing: -0.03em;
+  }
+
+  .armazones__cabeza p {
+    max-width: 28rem;
+    color: var(--tinta-2);
+  }
+
+  .armazones__grilla {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .armazon {
+    border-bottom: 1px solid var(--linea);
+    border-right: 1px solid var(--linea);
+  }
+
+  .armazon__boton {
+    display: grid;
+    gap: 0.4rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.75rem 1.25rem 1.5rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.4s var(--ease);
+  }
+
+  .armazon:nth-child(4n) {
+    border-right: 0;
+  }
+
+  .armazon__boton img {
+    margin-bottom: 0.35rem;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .armazon__nombre {
+    font-weight: 500;
+  }
+
+  .armazon__ver {
+    font-size: 0.86rem;
+    color: var(--naranja-hondo);
+  }
+
+  .armazon__boton:hover {
+    background: var(--papel);
+  }
+
+  .armazon__boton:hover img {
+    transform: scale(1.06);
+  }
+
+  /* ---------- Ficha (modal) ---------- */
+  .ficha {
+    width: min(100% - 2rem, 980px);
+    max-height: min(90svh, 720px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radio-sm);
+    background: var(--blanco);
+    color: var(--tinta);
+    box-shadow: 0 40px 100px -30px rgba(18, 17, 16, 0.5);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ficha::backdrop {
+    background: rgba(18, 17, 16, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  .ficha[open] {
+    animation: ficha-entra 0.45s var(--ease);
+  }
+
+  .ficha[open]::backdrop {
+    animation: fondo-entra 0.45s var(--ease);
+  }
+
+  @keyframes ficha-entra {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+
+  @keyframes fondo-entra {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .ficha__caja {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+
+  .ficha__cerrar {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--linea);
+    border-radius: 50%;
+    background: var(--blanco);
+    color: var(--tinta);
+    cursor: pointer;
+    transition: background 0.3s var(--ease);
+  }
+
+  .ficha__cerrar:hover {
+    background: var(--papel);
+  }
+
+  .ficha__cerrar svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .ficha__foto {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--papel);
+  }
+
+  .ficha__foto img {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .ficha__info {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .ficha__info h3 {
+    padding-right: 2.5rem;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    letter-spacing: -0.03em;
+  }
+
+  .ficha__resumen {
+    font-size: 1.08rem;
+    font-weight: 500;
+  }
+
+  .ficha__desc {
+    color: var(--tinta-2);
+  }
+
+  .ficha__detalles {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.25rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--linea);
+    list-style: none;
+  }
+
+  .ficha__detalles li {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    gap: 0.6rem;
+    align-items: start;
+    font-size: 0.95rem;
+  }
+
+  .ficha__detalles li::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0.45em 0 0 0.2rem;
+    border-radius: 50%;
+    background: var(--naranja);
+  }
+
+  .ficha__donde {
+    padding-top: 1rem;
+    border-top: 1px solid var(--linea);
+    font-size: 0.9rem;
+    color: var(--gris);
+  }
+
+  .ficha__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  :global(html:has(.ficha[open])) {
+    overflow: hidden;
+  }
+
+  /* En móvil la ficha sube desde abajo, a lo ancho */
+  @media (max-width: 720px) {
+    .ficha {
+      width: 100%;
+      max-width: none;
+      max-height: 92svh;
+      margin: auto 0 0;
+      border-radius: var(--radio-sm) var(--radio-sm) 0 0;
+    }
+    @keyframes ficha-entra {
+      from {
+        transform: translateY(100%);
+      }
+    }
+    .ficha__foto {
+      padding: 1.5rem 3.5rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ficha[open],
+    .ficha[open]::backdrop {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cristales {
+      grid-template-columns: 1fr;
+    }
+    .lupa {
+      order: -1;
+      width: min(100%, 24rem);
+      justify-self: center;
+      cursor: auto;
+    }
+    .lupa__ayuda {
+      display: none;
+    }
+    .armazones__grilla {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .armazon__boton {
+      padding: 1.25rem 0.75rem;
+    }
+    .ficha__caja {
+      grid-template-columns: 1fr;
+    }
+    .armazon:nth-child(4n) {
+      border-right: 1px solid var(--linea);
+    }
+    .armazon:nth-child(3n) {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .armazones__grilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .armazon:nth-child(3n) {
+      border-right: 1px solid var(--linea);
+    }
+    .armazon:nth-child(2n) {
+      border-right: 0;
+    }
+  }
+</style>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-catalogo]');
+  if (raiz) {
+    const lupa = raiz.querySelector<HTMLElement>('[data-lupa]')!;
+    const img = raiz.querySelector<HTMLImageElement>('[data-lupa-img]')!;
+    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('.cristal')];
+
+    const elegir = (b: HTMLButtonElement) => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      img.style.opacity = '0';
+      setTimeout(() => {
+        img.src = b.dataset.img!;
+        img.alt = `Lentes ${b.dataset.nombre}`;
+        lupa.style.setProperty('--img', `url('${b.dataset.img}')`);
+        img.style.opacity = '1';
+      }, 200);
+    };
+    botones.forEach((b) => {
+      b.addEventListener('click', () => elegir(b));
+      b.addEventListener('mouseenter', () => elegir(b));
+    });
+
+    // La lupa muestra el producto al doble de tamaño bajo el cursor
+    lupa.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = lupa.getBoundingClientRect();
+      const ir = img.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const zoom = 2.2;
+      const lente = r.width * 0.38;
+      const bw = ir.width * zoom;
+      const bh = ir.height * zoom;
+      const ix = (e.clientX - ir.left) * zoom;
+      const iy = (e.clientY - ir.top) * zoom;
+      lupa.style.setProperty('--x', `${x}px`);
+      lupa.style.setProperty('--y', `${y}px`);
+      lupa.style.setProperty('--bs', `${bw}px ${bh}px`);
+      lupa.style.setProperty('--bx', `${lente / 2 - ix}px`);
+      lupa.style.setProperty('--by', `${lente / 2 - iy}px`);
+      lupa.style.setProperty('--z', '1');
+      lupa.classList.add('activa');
+    });
+    lupa.addEventListener('pointerleave', () => {
+      lupa.style.setProperty('--z', '0');
+      lupa.classList.remove('activa');
+    });
+
+    // Ficha de producto
+    type Ficha = { id: string; nombre: string; img: string; resumen: string; descripcion: string; detalles: string[] };
+    const fichas: Ficha[] = JSON.parse(raiz.querySelector('[data-fichas]')?.textContent || '[]');
+    const dialogo = raiz.querySelector<HTMLDialogElement>('[data-ficha]')!;
+    const q = <T extends HTMLElement>(s: string) => dialogo.querySelector<T>(s)!;
+
+    const abrir = (id: string) => {
+      const f = fichas.find((x) => x.id === id);
+      if (!f) return;
+      const foto = q<HTMLImageElement>('[data-f-img]');
+      foto.src = f.img;
+      foto.alt = f.nombre;
+      q('[data-f-nombre]').textContent = f.nombre;
+      q('[data-f-resumen]').textContent = f.resumen;
+      q('[data-f-desc]').textContent = f.descripcion;
+      q('[data-f-detalles]').replaceChildren(
+        ...f.detalles.map((d) => Object.assign(document.createElement('li'), { textContent: d })),
+      );
+      const texto = `Hola, quiero consultar por ${f.nombre.toLowerCase()}.`;
+      q<HTMLAnchorElement>('[data-f-wa]').href = `https://wa.me/${dialogo.dataset.wa}?text=${encodeURIComponent(texto)}`;
+      dialogo.showModal();
+    };
+
+    raiz.querySelectorAll<HTMLButtonElement>('[data-ficha-id]').forEach((b) =>
+      b.addEventListener('click', () => abrir(b.dataset.fichaId!)),
+    );
+    // Los productos del menú de navegación también abren la ficha
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-abrir-ficha]');
+      if (b) abrir(b.dataset.abrirFicha!);
+    });
+    dialogo.querySelectorAll('[data-cerrar]').forEach((el) => el.addEventListener('click', () => dialogo.close()));
+    // Clic fuera de la caja (en el fondo) cierra
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+  }
+</script>

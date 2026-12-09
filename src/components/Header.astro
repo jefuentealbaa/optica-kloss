@@ -1,0 +1,673 @@
+---
+// Navbar naranjo con menús desplegables (Cristales y Lentes), botón de examen
+// y menú móvil con acordeones. Los productos del menú abren la ficha del catálogo.
+import Logo from './Logo.astro';
+import { cristales, armazones, principal, whatsapp, mensajeExamen } from '../data/sitio';
+
+const examen = whatsapp(principal.wa, mensajeExamen);
+---
+
+<header class="cabecera zona-naranja" data-cabecera>
+  <div class="cabecera__fila">
+    <a href="/" class="cabecera__logo" aria-label="Óptica Kloss, inicio">
+      <Logo alto="2.2rem" />
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__item" href="#examen">Examen visual</a>
+      <button type="button" class="nav__item" aria-expanded="false" aria-controls="menu-cristales" data-abre="cristales">
+        Cristales
+        <svg class="nav__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <button type="button" class="nav__item" aria-expanded="false" aria-controls="menu-lentes" data-abre="lentes">
+        Lentes
+        <svg class="nav__flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+      <a class="nav__item" href="#taller">Taller</a>
+      <a class="nav__item" href="#preguntas">Preguntas</a>
+    </nav>
+
+    <div class="cabecera__acciones">
+      <a class="cabecera__visita" href="#sucursales">
+        <svg viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"
+          ></circle></svg
+        >
+        Sucursales
+      </a>
+      <a class="cabecera__cta" href={examen} target="_blank" rel="noopener">Agenda tu examen</a>
+      <button type="button" class="cabecera__hamburguesa" aria-expanded="false" aria-controls="menu-movil" data-hamburguesa>
+        <span class="sr-only">Abrir menú</span>
+        <span class="hamburguesa__linea" aria-hidden="true"></span>
+        <span class="hamburguesa__linea" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú: Cristales -->
+  <div class="menu" id="menu-cristales" data-menu="cristales">
+    <div class="menu__cuerpo">
+      <div class="menu__intro">
+        <p class="menu__titulo">Cristales</p>
+        <p>Te recomendamos el cristal según tu receta y tu rutina. Trabajamos con Rodenstock y Essilor.</p>
+        <a class="menu__enlace" href="#cristales-simulador" data-cierra>Compara cristales en el simulador →</a>
+      </div>
+      <ul class="menu__lista" role="list">
+        {
+          cristales.map((c) => (
+            <li>
+              <a class="menu__cristal" href="#cristales" data-cierra>
+                <span class="menu__nombre">{c.nombre}</span>
+                <span class="menu__texto">{c.texto}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Menú: Lentes -->
+  <div class="menu" id="menu-lentes" data-menu="lentes">
+    <div class="menu__cuerpo">
+      <div class="menu__intro">
+        <p class="menu__titulo">Lentes</p>
+        <p>Cientos de marcos en exhibición en nuestras dos sucursales del centro de Concepción.</p>
+        <a class="menu__enlace" href="#armazones" data-cierra>Ver todo el catálogo →</a>
+      </div>
+      <ul class="menu__productos" role="list">
+        {
+          armazones.map((a) => (
+            <li>
+              <button type="button" class="menu__producto" data-abrir-ficha={a.id}>
+                <span class="menu__foto">
+                  <img src={a.img} alt="" width="900" height="460" loading="lazy" />
+                </span>
+                <span class="menu__nombre">{a.nombre}</span>
+                <span class="menu__texto">{a.resumen}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div class="movil" id="menu-movil" data-movil>
+    <nav class="movil__nav" aria-label="Principal móvil">
+      <a class="movil__item" href="#examen" data-cierra>Examen visual</a>
+      <details class="movil__grupo">
+        <summary class="movil__item">Cristales</summary>
+        <ul role="list">
+          {
+            cristales.map((c) => (
+              <li>
+                <a href="#cristales" data-cierra>{c.nombre}</a>
+              </li>
+            ))
+          }
+          <li><a href="#cristales-simulador" data-cierra>Comparar en el simulador →</a></li>
+        </ul>
+      </details>
+      <details class="movil__grupo">
+        <summary class="movil__item">Lentes</summary>
+        <ul class="movil__productos" role="list">
+          {
+            armazones.map((a) => (
+              <li>
+                <button type="button" data-abrir-ficha={a.id}>
+                  <img src={a.img} alt="" width="900" height="460" loading="lazy" />
+                  {a.nombre}
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <a class="movil__item" href="#taller" data-cierra>Taller</a>
+      <a class="movil__item" href="#preguntas" data-cierra>Preguntas</a>
+      <a class="movil__item" href="#sucursales" data-cierra>Sucursales</a>
+    </nav>
+    <a class="boton movil__cta" href={examen} target="_blank" rel="noopener">Agenda tu examen visual</a>
+  </div>
+
+  <div class="velo" data-velo aria-hidden="true"></div>
+</header>
+
+<style>
+  .cabecera {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--blanco);
+    background: var(--naranja);
+    transition: box-shadow 0.4s var(--ease);
+  }
+
+  .cabecera.solida,
+  .cabecera.con-menu {
+    box-shadow: 0 6px 24px rgba(18, 17, 16, 0.14);
+  }
+
+  .cabecera__fila {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin-inline: auto;
+    height: 3.75rem;
+  }
+
+  .cabecera__logo {
+    justify-self: start;
+    text-decoration: none;
+  }
+
+  /* ---------- Navegación ---------- */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.85rem;
+    border: 0;
+    border-radius: var(--radio);
+    background: transparent;
+    color: inherit;
+    font: 500 0.9rem/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s var(--ease);
+  }
+
+  .nav__item:hover,
+  .nav__item[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .nav__flecha {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .nav__item[aria-expanded='true'] .nav__flecha {
+    transform: rotate(180deg);
+  }
+
+  .cabecera__acciones {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .cabecera__visita {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cabecera__visita:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .cabecera__visita svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .cabecera__cta {
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radio);
+    background: var(--blanco);
+    color: var(--tinta);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+
+  .cabecera__cta:hover {
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
+  .cabecera__hamburguesa {
+    display: none;
+  }
+
+  /* ---------- Menús desplegables ---------- */
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    background: var(--blanco);
+    color: var(--tinta);
+    border-radius: 0 0 var(--radio-sm) var(--radio-sm);
+    box-shadow: 0 30px 60px -30px rgba(18, 17, 16, 0.35);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s 0.25s;
+  }
+
+  .menu.abierto {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .menu__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.6fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin-inline: auto;
+    padding: 2.25rem 0 2.5rem;
+  }
+
+  .menu__intro {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-right: 1rem;
+    border-right: 1px solid var(--linea);
+  }
+
+  .menu__titulo {
+    font-size: 1.6rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  .menu__intro p:not(.menu__titulo) {
+    font-size: 0.92rem;
+    color: var(--tinta-2);
+  }
+
+  .menu__enlace {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--naranja-hondo);
+    text-decoration: none;
+  }
+
+  .menu__enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .menu__lista,
+  .menu__productos {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu__lista {
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.25rem 1rem;
+  }
+
+  .menu__productos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .menu__cristal,
+  .menu__producto {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.85rem;
+    border: 0;
+    border-radius: var(--radio-sm);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s var(--ease);
+  }
+
+  .menu__cristal:hover,
+  .menu__producto:hover {
+    background: var(--papel);
+  }
+
+  .menu__foto {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.4rem;
+    border-radius: 10px;
+    background: var(--papel);
+    overflow: hidden;
+  }
+
+  .menu__foto img {
+    width: 82%;
+    height: auto;
+    mix-blend-mode: multiply;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .menu__producto:hover img {
+    transform: scale(1.06);
+  }
+
+  .menu__nombre {
+    font-weight: 600;
+  }
+
+  .menu__texto {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--gris);
+  }
+
+  /* Oscurece la página detrás del menú abierto */
+  .velo {
+    position: fixed;
+    inset: 3.75rem 0 0;
+    z-index: 0;
+    background: rgba(18, 17, 16, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.25s var(--ease),
+      visibility 0s 0.25s;
+  }
+
+  .cabecera.con-menu .velo {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* ---------- Menú móvil ---------- */
+  .movil {
+    display: none;
+  }
+
+  @media (max-width: 1060px) {
+    .cabecera__visita {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cabecera__fila {
+      grid-template-columns: 1fr auto;
+      height: 3.5rem;
+    }
+    .nav,
+    .menu {
+      display: none;
+    }
+    .velo {
+      inset: 3.5rem 0 0;
+    }
+    .cabecera__cta {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.84rem;
+    }
+    .cabecera__hamburguesa {
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0 0.6rem;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+    }
+    .hamburguesa__linea {
+      display: block;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blanco);
+      transition: transform 0.3s var(--ease);
+    }
+    .cabecera__hamburguesa[aria-expanded='true'] .hamburguesa__linea:first-of-type {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .cabecera__hamburguesa[aria-expanded='true'] .hamburguesa__linea:last-of-type {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .movil {
+      position: fixed;
+      inset: 3.5rem 0 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 1rem var(--gutter) 2rem;
+      background: var(--blanco);
+      color: var(--tinta);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.25s var(--ease),
+        transform 0.25s var(--ease),
+        visibility 0s 0.25s;
+    }
+    .movil.abierto {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    .movil__nav {
+      display: grid;
+    }
+    .movil__item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--linea);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      list-style: none;
+    }
+    .movil__item::-webkit-details-marker {
+      display: none;
+    }
+    summary.movil__item::after {
+      content: '+';
+      font-weight: 400;
+      color: var(--naranja-hondo);
+      transition: transform 0.3s var(--ease);
+    }
+    .movil__grupo[open] summary.movil__item::after {
+      transform: rotate(45deg);
+    }
+    .movil__grupo ul {
+      display: grid;
+      gap: 0.15rem;
+      margin: 0;
+      padding: 0.75rem 0 1rem;
+      list-style: none;
+      border-bottom: 1px solid var(--linea);
+    }
+    .movil__grupo a {
+      display: block;
+      padding: 0.55rem 0;
+      color: var(--tinta-2);
+      text-decoration: none;
+    }
+    .movil__productos {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem !important;
+    }
+    .movil__productos button {
+      display: grid;
+      gap: 0.35rem;
+      width: 100%;
+      padding: 0.5rem;
+      border: 0;
+      border-radius: 10px;
+      background: var(--papel);
+      color: var(--tinta);
+      font: 500 0.88rem/1.25 var(--sans);
+      text-align: left;
+      cursor: pointer;
+    }
+    .movil__productos img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+    .movil__cta {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .cabecera__cta {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .movil,
+    .velo {
+      transition: none;
+    }
+  }
+
+  :global(html.menu-movil-abierto) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const cab = document.querySelector<HTMLElement>('[data-cabecera]')!;
+  const hero = document.querySelector('[data-hero]');
+
+  // Sombra al salir del hero
+  const actualizar = () => {
+    const limite = hero ? hero.getBoundingClientRect().bottom : window.innerHeight * 0.75;
+    cab.classList.toggle('solida', limite < 60);
+  };
+  actualizar();
+  window.addEventListener('scroll', actualizar, { passive: true });
+
+  // ---------- Menús desplegables (desktop) ----------
+  const disparadores = [...cab.querySelectorAll<HTMLButtonElement>('[data-abre]')];
+  const menus = new Map(
+    [...cab.querySelectorAll<HTMLElement>('[data-menu]')].map((m) => [m.dataset.menu!, m] as const),
+  );
+  let abierto: string | null = null;
+  let espera = 0;
+
+  const abrir = (id: string | null) => {
+    clearTimeout(espera);
+    abierto = id;
+    disparadores.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.abre === id)));
+    menus.forEach((m, k) => m.classList.toggle('abierto', k === id));
+    cab.classList.toggle('con-menu', id !== null);
+  };
+  const cerrarLuego = () => {
+    clearTimeout(espera);
+    espera = window.setTimeout(() => abrir(null), 180);
+  };
+
+  disparadores.forEach((b) => {
+    b.addEventListener('click', () => abrir(abierto === b.dataset.abre ? null : b.dataset.abre!));
+    b.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') abrir(b.dataset.abre!);
+    });
+  });
+  // Mientras el cursor esté en la barra o en el menú, queda abierto
+  cab.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse' && abierto) cerrarLuego();
+  });
+  cab.addEventListener('pointerenter', () => clearTimeout(espera));
+  // Pasar a un enlace simple de la barra cierra el menú
+  cab.querySelectorAll<HTMLElement>('.nav a.nav__item').forEach((a) =>
+    a.addEventListener('pointerenter', () => abierto && abrir(null)),
+  );
+
+  // ---------- Menú móvil ----------
+  const hamburguesa = cab.querySelector<HTMLButtonElement>('[data-hamburguesa]')!;
+  const movil = cab.querySelector<HTMLElement>('[data-movil]')!;
+  const movilAbierto = (si: boolean) => {
+    hamburguesa.setAttribute('aria-expanded', String(si));
+    hamburguesa.querySelector('.sr-only')!.textContent = si ? 'Cerrar menú' : 'Abrir menú';
+    movil.classList.toggle('abierto', si);
+    document.documentElement.classList.toggle('menu-movil-abierto', si);
+  };
+  hamburguesa.addEventListener('click', () => movilAbierto(hamburguesa.getAttribute('aria-expanded') !== 'true'));
+
+  // ---------- Cierre común ----------
+  const cerrarTodo = () => {
+    abrir(null);
+    movilAbierto(false);
+  };
+  cab.querySelectorAll('[data-cierra], [data-abrir-ficha]').forEach((el) => el.addEventListener('click', cerrarTodo));
+  cab.querySelector('[data-velo]')!.addEventListener('click', cerrarTodo);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (abierto) {
+      const b = disparadores.find((x) => x.dataset.abre === abierto);
+      abrir(null);
+      b?.focus();
+    } else if (movil.classList.contains('abierto')) {
+      movilAbierto(false);
+      hamburguesa.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (abierto && !cab.contains(e.target as Node)) abrir(null);
+  });
+  // Al pasar a desktop se cierra el menú móvil
+  window.matchMedia('(min-width: 901px)').addEventListener('change', (m) => m.matches && movilAbierto(false));
+</script>

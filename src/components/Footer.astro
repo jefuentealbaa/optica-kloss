@@ -1,0 +1,165 @@
+---
+import Logo from './Logo.astro';
+import { sucursales, instagram, principal, whatsapp, mensajeExamen } from '../data/sitio';
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie zona-naranja">
+  <div class="contenedor">
+    <div class="pie__cierre">
+      <p class="pie__frase">¿Hace cuánto no revisas <em class="acento">tu graduación?</em></p>
+      <a class="boton" href={whatsapp(principal.wa, mensajeExamen)} target="_blank" rel="noopener">
+        Agenda tu examen visual
+      </a>
+    </div>
+
+    <div class="pie__grilla">
+      <div class="pie__marca">
+        <Logo alto="3.4rem" />
+        <p>Óptica en el centro de Concepción. Lentes ópticos, de sol e infantiles con cristales Rodenstock y Essilor.</p>
+      </div>
+      {
+        sucursales.map((s) => (
+          <address>
+            <strong>{s.nombre}</strong>
+            <span>{s.calle}</span>
+            <span>
+              {s.comuna}, {s.region}
+            </span>
+            <a href={`tel:${s.tel}`}>{s.telefono}</a>
+          </address>
+        ))
+      }
+      <div class="pie__redes">
+        <strong>Síguenos</strong>
+        <a href={instagram} target="_blank" rel="noopener">Instagram @optica_kloss</a>
+      </div>
+    </div>
+
+    <div class="pie__legal">
+      <p>© {anio} Óptica Kloss · Concepción, Chile</p>
+      <p>
+        Propuesta desarrollada por <a href="https://revolutionmarketing.cl" target="_blank" rel="noopener">Revolution Marketing</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    color: rgba(255, 255, 255, 0.92);
+    /* Abajo deja lugar al botón flotante de WhatsApp */
+    padding: clamp(4.5rem, 9vw, 7rem) 0 6rem;
+  }
+
+  .pie__cierre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--linea-clara);
+  }
+
+  .pie__frase {
+    max-width: 14ch;
+    color: var(--blanco);
+    font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .pie .boton {
+    --bg: var(--tinta);
+    --fg: var(--blanco);
+  }
+
+  .pie .boton:hover {
+    --bg: var(--blanco);
+    --fg: var(--tinta);
+  }
+
+  .pie__grilla {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 0.8fr;
+    gap: 2rem;
+    padding-top: 3rem;
+    font-size: 0.95rem;
+  }
+
+  .pie__marca {
+    color: var(--blanco);
+  }
+
+  .pie__marca p {
+    margin-top: 1rem;
+    max-width: 22rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  address,
+  .pie__redes {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    font-style: normal;
+  }
+
+  address strong,
+  .pie__redes strong {
+    color: var(--blanco);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .pie a {
+    text-decoration-color: rgba(255, 255, 255, 0.45);
+    text-underline-offset: 3px;
+  }
+
+  /* El enlace ocupa solo su texto, con alto cómodo para el dedo */
+  address a,
+  .pie__redes a {
+    justify-self: start;
+    padding-block: 0.4rem;
+    margin-block: -0.2rem;
+  }
+
+  .pie a.boton {
+    text-decoration: none;
+  }
+
+  .pie a:not(.boton):hover {
+    color: var(--blanco);
+    text-decoration-color: var(--blanco);
+  }
+
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--linea-clara);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  @media (max-width: 900px) {
+    .pie__grilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pie__marca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pie__grilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
