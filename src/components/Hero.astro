@@ -414,12 +414,17 @@ const mascara = (m: (typeof modelos)[number]) => `--mascara:url(${m.srcset.split
     }
   }
 
-  /* En vertical el producto es muy apaisado: el hero se ajusta al contenido para no dejar un hueco */
+  /* En vertical (tablet) el hero ocupa la primera pantalla con el contenido centrado:
+     la sección siguiente no asoma antes de hacer scroll */
   @media (orientation: portrait) {
     .hero {
-      min-height: 0;
+      min-height: 100svh;
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      padding-top: 4rem;
     }
     .hero__producto {
+      align-self: start;
       margin-top: clamp(2.5rem, 6vh, 4rem);
     }
   }
